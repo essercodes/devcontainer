@@ -37,6 +37,16 @@ EOF
 persistent-op_env_run -m -c aws -e "$AWS_ENV_FILE"
 persistent-op_env_run -m -c terraform -e "$AWS_ENV_FILE"
 
+WRANGLER_ENV_FILE="/home/${REMOTE_USER}/wrangler.env"
+cat <<EOF > "$WRANGLER_ENV_FILE"
+GITHUB_PACKAGES_READ_TOKEN = op://Devcontainer/GITHUB_PACKAGES_READ_TOKEN/token
+CLOUDFLARE_API_TOKEN = op://Devcontainer/CLOUDFLARE_API_TOKEN/credential
+EOF
+
+persistent-op_env_run -m -c 'wrangler' -b 'pnpx' -e "$WRANGLER_ENV_FILE" \
+    -- wrangler
+
+
 persistent-op_env_run -c python
 persistent-op_env_run -c python3
 persistent-op_env_run -c pip 
